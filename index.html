@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Helene 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      position: relative;
+      transition: background 1s ease;
+    }
+
+    /* animasi love melayang */
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      z-index: 2;
+      max-width: 400px;
+      animation: fadeIn 1s ease;
+      transition: all 0.6s ease;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h2 {
+      color: #444;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      background-color: #45a049;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(244, 67, 54, 0.4);
+    }
+
+    #noBtn:hover {
+      transform: scale(1.1);
+      background-color: #e53935;
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+      min-height: 25px;
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* tampilan akhir */
+    .thanks-screen {
+      display: none;
+      text-align: center;
+      z-index: 5;
+      animation: fadeIn 1s ease;
+    }
+
+    .thanks-screen h1 {
+      font-size: 40px;
+      margin: 0;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff0055, #ff7eb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 6px rgba(255, 0, 100, 0.4);
+      animation: textPop 1.2s ease;
+    }
+
+    .thanks-screen p {
+      font-size: 18px;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    @keyframes textPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- animasi love -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.animationDuration = 5 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+  <!-- tampilan awal -->
+  <div class="card" id="mainCard">
+    <h2>Halo sayangku<br>
+      <span style="color:#e91e63;font-weight:600;">Helene Dwi Dayana Aurora Meireza 💕</span><br><br>
+      Aku minta maaf ya kalau aku sering egois dan bikin kamu sedih...  
+      Kamu maafin kan? 🥺
+    </h2>
+
+    <div class="buttons">
+      <button id="yesBtn">MAU 💚</button>
+      <button id="noBtn">ENGGAK 💔</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <!-- tampilan setelah klik "MAU" -->
+  <div class="thanks-screen" id="thanksScreen">
+    <h1>💖 MAKASI SAYANGKU 💖</h1>
+    <p>Aku janji bakal jadi lebih baik buat kamu ya 🥰</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const mainCard = document.getElementById("mainCard");
+    const thanksScreen = document.getElementById("thanksScreen");
+
+    yesBtn.addEventListener("click", () => {
+      // animasi pergantian tampilan
+      mainCard.style.opacity = "0";
+      mainCard.style.transform = "scale(0.8)";
+      setTimeout(() => {
+        mainCard.style.display = "none";
+        document.body.style.background = "linear-gradient(135deg, #a8edea, #fed6e3)";
+        thanksScreen.style.display = "block";
+      }, 600);
+    });
+
+    noBtn.addEventListener("click", () => {
+      message.textContent = "Gak boleh nolak sayangg 😘";
+
+      // batas gerak tombol biar gak nutup teks
+      const maxX = 150;
+      const maxY = 80;
+      const randomX = Math.floor(Math.random() * maxX * 2 - maxX);
+      const randomY = Math.floor(Math.random() * maxY - maxY / 2);
+
+      noBtn.style.transition = "all 0.4s ease";
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    });
+  </script>
+
+</body>
+</html>
