@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Untuk Helene 💖</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -20,20 +18,14 @@
       flex-direction: column;
       font-family: 'Poppins', sans-serif;
       background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      position: relative;
       transition: background 1s ease;
+      text-align: center;
     }
 
     /* animasi love melayang */
     @keyframes float {
-      0% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-800px) scale(1.5);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
     }
 
     .heart {
@@ -49,17 +41,8 @@
       padding: 40px 50px;
       border-radius: 25px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      z-index: 2;
       max-width: 400px;
-      animation: fadeIn 1s ease;
       transition: all 0.6s ease;
-      position: relative;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     h2 {
@@ -73,7 +56,6 @@
       display: flex;
       justify-content: center;
       gap: 20px;
-      position: relative;
     }
 
     button {
@@ -89,24 +71,12 @@
     #yesBtn {
       background-color: #4CAF50;
       color: white;
-      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
-    }
-
-    #yesBtn:hover {
-      transform: scale(1.1);
-      background-color: #45a049;
     }
 
     #noBtn {
       background-color: #f44336;
       color: white;
       position: relative;
-      box-shadow: 0 4px 10px rgba(244, 67, 54, 0.4);
-    }
-
-    #noBtn:hover {
-      transform: scale(1.1);
-      background-color: #e53935;
     }
 
     #message {
@@ -115,44 +85,84 @@
       font-weight: bold;
       color: #222;
       min-height: 25px;
-      transition: all 0.4s ease;
-      position: relative;
-      z-index: 3;
     }
 
     /* tampilan akhir */
     .thanks-screen {
       display: none;
-      text-align: center;
-      z-index: 5;
       animation: fadeIn 1s ease;
+      flex-direction: column;
+      align-items: center;
     }
 
     .thanks-screen h1 {
       font-size: 40px;
-      margin: 0;
       font-weight: 700;
       background: linear-gradient(90deg, #ff0055, #ff7eb3);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 2px 2px 6px rgba(255, 0, 100, 0.4);
-      animation: textPop 1.2s ease;
     }
 
     .thanks-screen p {
       font-size: 18px;
       color: #fff;
+      margin-bottom: 15px;
       text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
     }
 
-    @keyframes textPop {
-      from { transform: scale(0.8); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+    .thanks-screen button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background-color: white;
+      color: #d63384;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
     }
 
+    .thanks-screen button:hover {
+      background-color: #ffe1f0;
+    }
+
+    /* Galeri */
+    .gallery {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #ffc0cb, #a68dff);
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      animation: fadeZoom 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeZoom {
+      from { transform: scale(1); opacity: 0.8; }
+      to { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
   </style>
 </head>
 <body>
+
+  <audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8b45d77c85.mp3" loop></audio>
 
   <!-- animasi love -->
   <script>
@@ -176,12 +186,10 @@
       Aku minta maaf ya kalau aku sering egois dan bikin kamu sedih...  
       Kamu maafin kan? 🥺
     </h2>
-
     <div class="buttons">
       <button id="yesBtn">MAU 💚</button>
       <button id="noBtn">ENGGAK 💔</button>
     </div>
-
     <div id="message"></div>
   </div>
 
@@ -189,6 +197,16 @@
   <div class="thanks-screen" id="thanksScreen">
     <h1>💖 MAKASI SAYANGKU 💖</h1>
     <p>Aku janji bakal jadi lebih baik buat kamu ya 🥰</p>
+    <button id="nextBtn">Selanjutnya 💌</button>
+  </div>
+
+  <!-- galeri foto -->
+  <div class="gallery" id="galleryPage">
+    <img src="foto1.jpeg" alt="Foto 1">
+    <img src="foto2.jpeg" alt="Foto 2">
+    <img src="foto3.jpeg" alt="Foto 3">
+    <img src="foto4.jpeg" alt="Foto 4">
+    <img src="foto5.jpeg" alt="Foto 5">
   </div>
 
   <script>
@@ -197,31 +215,41 @@
     const message = document.getElementById("message");
     const mainCard = document.getElementById("mainCard");
     const thanksScreen = document.getElementById("thanksScreen");
+    const nextBtn = document.getElementById("nextBtn");
+    const gallery = document.getElementById("galleryPage");
+    const music = document.getElementById("bgMusic");
+    const images = gallery.querySelectorAll("img");
+    let currentImage = 0;
 
     yesBtn.addEventListener("click", () => {
-      // animasi pergantian tampilan
-      mainCard.style.opacity = "0";
-      mainCard.style.transform = "scale(0.8)";
-      setTimeout(() => {
-        mainCard.style.display = "none";
-        document.body.style.background = "linear-gradient(135deg, #a8edea, #fed6e3)";
-        thanksScreen.style.display = "block";
-      }, 600);
+      mainCard.style.display = "none";
+      document.body.style.background = "linear-gradient(135deg, #a8edea, #fed6e3)";
+      thanksScreen.style.display = "flex";
+      music.play();
     });
 
     noBtn.addEventListener("click", () => {
       message.textContent = "Gak boleh nolak sayangg 😘";
-
-      // batas gerak tombol biar gak nutup teks
-      const maxX = 150;
-      const maxY = 80;
-      const randomX = Math.floor(Math.random() * maxX * 2 - maxX);
-      const randomY = Math.floor(Math.random() * maxY - maxY / 2);
-
+      const randomX = Math.floor(Math.random() * 150 - 75);
+      const randomY = Math.floor(Math.random() * 80 - 40);
       noBtn.style.transition = "all 0.4s ease";
       noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
     });
-  </script>
 
+    nextBtn.addEventListener("click", () => {
+      thanksScreen.style.display = "none";
+      gallery.style.display = "flex";
+      document.body.style.background = "linear-gradient(135deg, #ffc0cb, #a68dff)";
+
+      // Slideshow otomatis
+      images.forEach((img, i) => img.style.display = i === 0 ? "block" : "none");
+
+      setInterval(() => {
+        images[currentImage].style.display = "none";
+        currentImage = (currentImage + 1) % images.length;
+        images[currentImage].style.display = "block";
+      }, 3000);
+    });
+  </script>
 </body>
 </html>
