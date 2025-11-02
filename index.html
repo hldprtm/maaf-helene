@@ -162,7 +162,8 @@
 </head>
 <body>
 
-  <audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8b45d77c85.mp3" loop></audio>
+  <audio id="bgMusic" src="tes.m4a" loop></audio>
+
 
   <!-- animasi love -->
   <script>
@@ -210,6 +211,7 @@
   </div>
 
   <script>
+    const music = document.getElementById("bgMusic");
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const message = document.getElementById("message");
@@ -217,7 +219,6 @@
     const thanksScreen = document.getElementById("thanksScreen");
     const nextBtn = document.getElementById("nextBtn");
     const gallery = document.getElementById("galleryPage");
-    const music = document.getElementById("bgMusic");
     const images = gallery.querySelectorAll("img");
     let currentImage = 0;
 
@@ -225,6 +226,7 @@
       mainCard.style.display = "none";
       document.body.style.background = "linear-gradient(135deg, #a8edea, #fed6e3)";
       thanksScreen.style.display = "flex";
+      music.muted = false;
       music.play();
     });
 
